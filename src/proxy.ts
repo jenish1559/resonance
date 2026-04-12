@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server';
 
 const isPubllicRoute = createRouteMatcher(["/sign-in(.*)", "/sign-up(.*)"]);
 const isOrgSelectionRoute = createRouteMatcher(["/org-selection(.*)"]);
+
 export default clerkMiddleware(async (auth, req) => {
     const {userId, orgId} = await auth();
 
@@ -14,7 +15,7 @@ export default clerkMiddleware(async (auth, req) => {
 
     //Protect non-public routes
     if (!userId) {
-        return auth.protect();
+        await auth.protect();
     }
 
     //allow org selection route
